@@ -8,51 +8,6 @@ using namespace std;
 using ll  = long long;
 using ull = unsigned long long;
 
-/*
-====================================================================
-Generalized Balanced (p,q)-Biclique Counting
-====================================================================
-
-Input:
-    u v sign
-
-Accepted signs:
-    1  = positive
-    0  = negative
-   +1  = positive
-   -1  = negative
-
-Usage:
-    g++ -O3 -std=c++17 parBuckPQ.cpp -o buck
-    ./buck graph.txt p q
-
-IMPORTANT:
-    The original BUCKETING mechanism is preserved:
-
-      1. For every canonical p-left tuple U
-      2. Build the p-bit sign pattern for each common right vertex
-      3. Canonicalize pattern/complement
-      4. Count frequency of each bucket
-      5. Add C(frequency,q)
-
-The optimizations below only reduce candidates/work before the
-bucketing stage; they do not change the bucketing definition.
-
-PRUNING PIPELINE:
-    P1. (p,q)-core pruning
-    P2. Left 2-hop support pruning: common-right support >= q
-    P3. Degree-based canonical orientation
-    P4. Root forward-degree pruning
-    P5. Candidate forward-degree pruning
-    P6. Common-right-neighbor intersection pruning
-    P7. Remaining-candidate pruning
-    P8. Per-right candidate-size pruning
-    P9. Pair-support pruning during combination generation
-   P10. Duplicate-safe canonical enumeration
-
-The implementation is CPU based. It is intended as a correctness and
-pruning baseline before GPU parallelization.
-=========================================
 
 /* ================================================================
    GLOBAL GRAPH DATA
